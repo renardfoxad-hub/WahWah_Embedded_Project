@@ -2,7 +2,7 @@
 
 **Auteurs :** Julien Gérémie · Adrien Renard
 **Cours :** Embedded Systems — Laboratory project (UMONS)
-**Vidéo de démonstration :** [WahWah — démonstration complète](LIEN_YOUTUBE)
+**Vidéo de démonstration :** [WahWah — démonstration complète](https://youtu.be/FhSpyCqcQzc)
 
 Ce projet réalise l'effet audio **Wah-Wah** sous forme d'IP matérielle sur la carte **PYNQ-Z2** (Zynq-7020). Nous avons suivi le tutoriel [8 - Wahwah Tutorial](https://github.com/umons-semi/Embedded-systems-Tutorials/tree/main/8%20-%20Wahwah%20Tutorial).
 
