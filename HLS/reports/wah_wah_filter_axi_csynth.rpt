@@ -1,0 +1,210 @@
+
+
+================================================================
+== Vitis HLS Report for 'wah_wah_filter_axi'
+================================================================
+* Date:           Wed Dec  9 17:39:09 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        hls_component
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  8.567 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |                                                    |                                         |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+        |                      Instance                      |                  Module                 |   min   |   max   |    min   |    max   | min | max |   Type  |
+        +----------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |grp_wah_wah_filter_axi_Pipeline_sample_loop_fu_172  |wah_wah_filter_axi_Pipeline_sample_loop  |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        +----------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    595|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|   23|    5248|   6862|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|    429|    -|
+|Register         |        -|    -|     595|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|   23|    5843|   7886|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|   10|       5|     14|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+    |                      Instance                      |                  Module                 | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+    |control_s_axi_U                                     |control_s_axi                            |        0|   0|   296|   488|    0|
+    |faddfsub_32ns_32ns_32_5_full_dsp_1_U53              |faddfsub_32ns_32ns_32_5_full_dsp_1       |        0|   2|   205|   390|    0|
+    |fdiv_32ns_32ns_32_16_no_dsp_1_U55                   |fdiv_32ns_32ns_32_16_no_dsp_1            |        0|   0|     0|     0|    0|
+    |fmul_32ns_32ns_32_4_max_dsp_1_U54                   |fmul_32ns_32ns_32_4_max_dsp_1            |        0|   3|   143|   321|    0|
+    |sitofp_32ns_32_6_no_dsp_1_U56                       |sitofp_32ns_32_6_no_dsp_1                |        0|   0|     0|     0|    0|
+    |grp_wah_wah_filter_axi_Pipeline_sample_loop_fu_172  |wah_wah_filter_axi_Pipeline_sample_loop  |        0|  18|  4604|  5663|    0|
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+    |Total                                               |                                         |        0|  23|  5248|  6862|    0|
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-------------------------------------------------------------------------+----------+----+---+-----+------------+------------+
+    |                              Variable Name                              | Operation| DSP| FF| LUT | Bitwidth P0| Bitwidth P1|
+    +-------------------------------------------------------------------------+----------+----+---+-----+------------+------------+
+    |add_ln317_fu_297_p2                                                      |         +|   0|  0|   14|           9|           8|
+    |sub_ln71_fu_311_p2                                                       |         -|   0|  0|   15|           7|           8|
+    |grp_wah_wah_filter_axi_Pipeline_sample_loop_fu_172_output_stream_TREADY  |       and|   0|  0|    2|           1|           1|
+    |icmp_ln124_fu_240_p2                                                     |      icmp|   0|  0|   39|          32|           1|
+    |lshr_ln71_fu_348_p2                                                      |      lshr|   0|  0|  242|          79|          79|
+    |select_ln71_fu_320_p3                                                    |    select|   0|  0|    9|           1|           9|
+    |val_fu_380_p3                                                            |    select|   0|  0|   32|           1|          32|
+    |shl_ln71_fu_354_p2                                                       |       shl|   0|  0|  242|          79|          79|
+    +-------------------------------------------------------------------------+----------+----+---+-----+------------+------------+
+    |Total                                                                    |          |   0|  0|  595|         209|         217|
+    +-------------------------------------------------------------------------+----------+----+---+-----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------------------+-----+-----------+-----+-----------+
+    |               Name               | LUT | Input Size| Bits| Total Bits|
+    +----------------------------------+-----+-----------+-----+-----------+
+    |ap_NS_fsm                         |  185|         42|    1|         42|
+    |grp_fu_215_ce                     |    9|          2|    1|          2|
+    |grp_fu_215_opcode                 |   20|          4|    2|          8|
+    |grp_fu_215_p0                     |   20|          4|   32|        128|
+    |grp_fu_215_p1                     |   20|          4|   32|        128|
+    |grp_fu_220_ce                     |    9|          2|    1|          2|
+    |grp_fu_220_p0                     |   20|          4|   32|        128|
+    |grp_fu_220_p1                     |   20|          4|   32|        128|
+    |grp_fu_225_ce                     |    9|          2|    1|          2|
+    |grp_fu_225_p0                     |   20|          4|   32|        128|
+    |grp_fu_225_p1                     |   20|          4|   32|        128|
+    |grp_fu_231_ce                     |    9|          2|    1|          2|
+    |grp_fu_231_p0                     |   14|          3|   32|         96|
+    |input_stream_TREADY_int_regslice  |    9|          2|    1|          2|
+    |state_phase                       |    9|          2|   32|         64|
+    |state_x1                          |    9|          2|   32|         64|
+    |state_x2                          |    9|          2|   32|         64|
+    |state_y1                          |    9|          2|   32|         64|
+    |state_y2                          |    9|          2|   32|         64|
+    +----------------------------------+-----+-----------+-----+-----------+
+    |Total                             |  429|         93|  392|       1244|
+    +----------------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+    |                               Name                              | FF | LUT| Bits| Const Bits|
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                        |  41|   0|   41|          0|
+    |fs_reg_416                                                       |  32|   0|   32|          0|
+    |grp_wah_wah_filter_axi_Pipeline_sample_loop_fu_172_ap_start_reg  |   1|   0|    1|          0|
+    |lfo_freq_read_reg_392                                            |  32|   0|   32|          0|
+    |max_freq_read_reg_397                                            |  32|   0|   32|          0|
+    |min_freq_read_reg_402                                            |  32|   0|   32|          0|
+    |p_inv_2q_reg_448                                                 |  32|   0|   32|          0|
+    |p_inv_fs_reg_421                                                 |  32|   0|   32|          0|
+    |p_span_reg_453                                                   |  32|   0|   32|          0|
+    |q_read_reg_387                                                   |  32|   0|   32|          0|
+    |reg_234                                                          |  32|   0|   32|          0|
+    |sample_rate_read_reg_408                                         |  32|   0|   32|          0|
+    |select_ln71_reg_443                                              |   9|   0|    9|          0|
+    |state_phase                                                      |  32|   0|   32|          0|
+    |state_x1                                                         |  32|   0|   32|          0|
+    |state_x2                                                         |  32|   0|   32|          0|
+    |state_y1                                                         |  32|   0|   32|          0|
+    |state_y2                                                         |  32|   0|   32|          0|
+    |tmp_reg_438                                                      |   1|   0|    1|          0|
+    |trunc_ln342_reg_433                                              |  23|   0|   23|          0|
+    |val_reg_458                                                      |  32|   0|   32|          0|
+    |xs_exp_reg_427                                                   |   8|   0|    8|          0|
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                            | 595|   0|  595|          0|
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+------------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |      Source Object     |    C Type    |
++-----------------------+-----+-----+------------+------------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|                 control|        scalar|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|                 control|        scalar|
+|s_axi_control_AWADDR   |   in|    7|       s_axi|                 control|        scalar|
+|s_axi_control_WVALID   |   in|    1|       s_axi|                 control|        scalar|
+|s_axi_control_WREADY   |  out|    1|       s_axi|                 control|        scalar|
+|s_axi_control_WDATA    |   in|   32|       s_axi|                 control|        scalar|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|                 control|        scalar|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|                 control|        scalar|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|                 control|        scalar|
+|s_axi_control_ARADDR   |   in|    7|       s_axi|                 control|        scalar|
+|s_axi_control_RVALID   |  out|    1|       s_axi|                 control|        scalar|
+|s_axi_control_RREADY   |   in|    1|       s_axi|                 control|        scalar|
+|s_axi_control_RDATA    |  out|   32|       s_axi|                 control|        scalar|
+|s_axi_control_RRESP    |  out|    2|       s_axi|                 control|        scalar|
+|s_axi_control_BVALID   |  out|    1|       s_axi|                 control|        scalar|
+|s_axi_control_BREADY   |   in|    1|       s_axi|                 control|        scalar|
+|s_axi_control_BRESP    |  out|    2|       s_axi|                 control|        scalar|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|      wah_wah_filter_axi|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|      wah_wah_filter_axi|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|      wah_wah_filter_axi|  return value|
+|input_stream_TDATA     |   in|   32|        axis|   input_stream_V_data_V|       pointer|
+|input_stream_TVALID    |   in|    1|        axis|   input_stream_V_last_V|       pointer|
+|input_stream_TREADY    |  out|    1|        axis|   input_stream_V_last_V|       pointer|
+|input_stream_TLAST     |   in|    1|        axis|   input_stream_V_last_V|       pointer|
+|input_stream_TKEEP     |   in|    4|        axis|   input_stream_V_keep_V|       pointer|
+|input_stream_TSTRB     |   in|    4|        axis|   input_stream_V_strb_V|       pointer|
+|output_stream_TDATA    |  out|   32|        axis|  output_stream_V_data_V|       pointer|
+|output_stream_TVALID   |  out|    1|        axis|  output_stream_V_last_V|       pointer|
+|output_stream_TREADY   |   in|    1|        axis|  output_stream_V_last_V|       pointer|
+|output_stream_TLAST    |  out|    1|        axis|  output_stream_V_last_V|       pointer|
+|output_stream_TKEEP    |  out|    4|        axis|  output_stream_V_keep_V|       pointer|
+|output_stream_TSTRB    |  out|    4|        axis|  output_stream_V_strb_V|       pointer|
++-----------------------+-----+-----+------------+------------------------+--------------+
+

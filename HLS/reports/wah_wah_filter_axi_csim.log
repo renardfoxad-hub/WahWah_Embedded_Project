@@ -1,0 +1,35 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch GCC as the compiler.
+make: 'csim.exe' is up to date.
+Paramètres : fs=22050 Hz, min=500.0 Hz, max=3000.0 Hz, LFO=1.00 Hz, Q=1.00
+Échantillons testés : 661500
+
+[A] wah_wah_compute() vs compute() Python
+  échantillons comparés : 661500
+  erreur max absolue    : 3.249e-005 (à n = 614772)
+  erreur RMS            : 1.994e-006
+  SNR vs Python         : 80.2 dB
+  -> OK
+
+[B] wah_wah_filter_axi() (AXI-Stream, 3 blocs) vs compute() Python
+
+  échantillons comparés : 661500
+  erreur max absolue    : 4.238e-005 (à n = 614711)
+  erreur RMS            : 8.916e-006
+  SNR vs Python         : 67.2 dB
+  -> OK
+
+Premiers échantillons (entrée PCM | Python x32768 | IP) :
+  n=0      16 |       3.09 |      3
+  n=1      16 |       7.46 |      7
+  n=2      16 |       8.68 |      9
+  n=3      16 |       7.72 |      8
+  n=4      16 |       5.61 |      6
+  n=5      16 |       3.21 |      3
+  n=6      17 |       1.30 |      1
+  n=7      15 |      -0.32 |      0
+
+TEST PASSED
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 262144
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************
